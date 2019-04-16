@@ -9,26 +9,20 @@ participant "Registration Client" as RegClient;
 
 User -> SecClient: Instantiate Security Client;
 activate SecClient;
-SecClient -> User: Return an instance of Security Client
+SecClient -> User: Instance of Security Client;
 deactivate SecClient;
 
 User -> Factory: Create Registration Client from SecClient;
 activate Factory;
 
-Factory -> User: Create Request;
-activate B;
+Factory -> User: Instance of Registration Client;
+deactivate Factory;
 
-B -> C: DoWork;
-activate C;
+User -> RegClient: Do register;
+activate RegClient;
 
-C --> B: WorkDone;
-destroy C;
-
-B --> A: Request Created;
-deactivate B;
-
-A --> User: Done;
-deactivate A;
+RegClient --> User: WorkDone;
+destroy RegClient;
 
 @enduml
 '>
