@@ -1,4 +1,5 @@
-@startuml
+<img src='https://g.gravizo.com/svg?
+@startuml;
 
 actor User; participant "Security Client" as SecClient; participant "Registration Client Factory" as Factory; participant "Registration Client" as RegClient;
 
@@ -12,5 +13,6 @@ User -> RegClient: Do register; activate RegClient;
 
 RegClient --> User: WorkDone; destroy RegClient;
 
-@enduml
+@enduml;
             
+'>
