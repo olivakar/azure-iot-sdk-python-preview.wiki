@@ -1,4 +1,6 @@
 <img src='https://g.gravizo.com/svg?
+
+
 @startuml;
 
 actor User; participant "Security Client" as SecClient; participant "Registration Client Factory" as Factory; participant "Registration Client" as RegClient;
